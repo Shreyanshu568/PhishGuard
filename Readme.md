@@ -42,4 +42,20 @@ PhishGuard/
 3. **Run the CLI Tool:**
    ```bash
    python main.py
-   ``` 
+   ```
+
+## Screenshots
+
+### 1. Dashboard Overview & Detection Modules
+
+<img width="1896" height="910" alt="Screenshot 2026-12-19 011822" src="https://github.com/user-attachments/assets/fae57162-91f3-44e1-8f6b-13dac3dd1115" />
+
+
+### 2. URL Scan Report
+
+<img width="1897" height="902" alt="Screenshot 2026-12-19 012000" src="https://github.com/user-attachments/assets/8e60472d-e9a3-448a-92dd-05a64fbd3727" />
+
+
+### 3. SMS / Message Scan Report
+
+<img width="1896" height="901" alt="Screenshot 2026-12-19 012044" src="https://github.com/user-attachments/assets/f26df579-2349-4147-b6ea-dc03d427ec83" />
