@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard — Threat &amp; URL Forensics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand">phishguard<span>.</span></div>
+      <div class="nav-badge">MITRE T1566 Engine</div>
+    </nav>
+
+    <main class="hero">
+      <section class="hero-copy">
+        <h1>Detect phishing before you click.</h1>
+        <p>
+          Analyze suspicious URLs, shortened redirects, lookalike banking domains,
+          and social-engineering SMS or email messages with an explainable 0–100 risk report.
+        </p>
+        <div class="pill-row">
+          <div class="info-pill">URL Forensics</div>
+          <div class="info-pill">Typosquatting</div>
+          <div class="info-pill">Redirect Tracing</div>
+          <div class="info-pill">Keyword Analysis</div>
+        </div>
+      </section>
+
+      <section class="scanner-card">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-url" onclick="switchMode('url')">Scan URL</button>
+          <button class="tab-btn" id="tab-msg" onclick="switchMode('message')">Scan Message</button>
+        </div>
+
+        <div id="url-panel">
+          <label class="input-label" for="url-input">Target URL</label>
+          <input type="text" id="url-input" placeholder="e.g. http://sbi-kyc.co.in@secure-verify-portal.xyz/login">
+        </div>
+
+        <div id="msg-panel" style="display: none;">
+          <label class="input-label" for="msg-input">Email or SMS Content</label>
+          <textarea id="msg-input" placeholder="Paste suspicious email or SMS text here..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary" id="scan-btn" onclick="runScan()">Run Scan</button>
+          <button class="btn-secondary" onclick="loadSample()">Try Sample</button>
+        </div>
+
+        <div class="report" id="report-box">
+          <div class="report-header">
+            <div class="verdict" id="report-verdict"></div>
+            <div class="score-num" id="report-score"></div>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" id="meter-fill"></div>
+          </div>
+          <div class="meta-grid">
+            <div class="meta-box">
+              <span id="meta-label-1">Domain</span>
+              <strong id="meta-value-1">-</strong>
+            </div>
+            <div class="meta-box">
+              <span>MITRE ATT&amp;CK</span>
+              <strong id="meta-value-2">None</strong>
+            </div>
+          </div>
+          <div class="findings-title">Findings</div>
+          <ul class="findings-list" id="findings-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <section class="modules-section">
+      <div class="section-heading">Detection Modules</div>
+      <div class="modules-grid">
+        <div class="module-card">
+          <span class="module-tag">01</span>
+          <h3>IP &amp; Obfuscation</h3>
+          <p>Flags raw IPv4 hosts, unencrypted HTTP, risky TLDs, and <code>@</code> symbol redirect tricks.</p>
+        </div>
+        <div class="module-card">
+          <span class="module-tag">02</span>
+          <h3>Typosquatting</h3>
+          <p>Compares domains against trusted banking and enterprise sites using similarity scoring.</p>
+        </div>
+        <div class="module-card">
+          <span class="module-tag">03</span>
+          <h3>Redirect Tracing</h3>
+          <p>Expands shortened links to uncover the real destination before you ever click.</p>
+        </div>
+        <div class="module-card">
+          <span class="module-tag">04</span>
+          <h3>MITRE T1566</h3>
+          <p>Detects social-engineering urgency phrases and embedded links inside SMS or emails.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
