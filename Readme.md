@@ -28,7 +28,7 @@ PhishGuard/
 
 1. **Clone the repository and install dependencies:**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/Shreyanshu568/PhishGuard.git
    cd PhishGuard
    pip install -r requirements.txt
    ```
